@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercícios JavaScript</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+p{
+    margin-top:10px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Exercícios Básicos em JavaScript</h1>
+
+<!-- 1 -->
+<div class="card">
+<h2>1 - Olá Mundo</h2>
+<button onclick="olaMundo()">Executar</button>
+<p id="r1"></p>
+</div>
+
+<!-- 2 -->
+<div class="card">
+<h2>2 - Soma de dois números</h2>
+<input type="number" id="s1" placeholder="Primeiro número">
+<input type="number" id="s2" placeholder="Segundo número">
+<button onclick="soma()">Somar</button>
+<p id="r2"></p>
+</div>
+
+<!-- 3 -->
+<div class="card">
+<h2>3 - Par ou Ímpar</h2>
+<input type="number" id="par" placeholder="Digite um número">
+<button onclick="parImpar()">Verificar</button>
+<p id="r3"></p>
+</div>
+
+<!-- 4 -->
+<div class="card">
+<h2>4 - Maior Número</h2>
+<input type="number" id="m1">
+<input type="number" id="m2">
+<button onclick="maiorNumero()">Verificar</button>
+<p id="r4"></p>
+</div>
+
+<!-- 5 -->
+<div class="card">
+<h2>5 - Tabuada</h2>
+<input type="number" id="tab">
+<button onclick="tabuada()">Mostrar</button>
+<p id="r5"></p>
+</div>
+
+<!-- 6 -->
+<div class="card">
+<h2>6 - Contagem de 1 até 100</h2>
+<button onclick="contagem()">Mostrar</button>
+<p id="r6"></p>
+</div>
+
+<!-- 7 -->
+<div class="card">
+<h2>7 - Calculadora</h2>
+
+<input type="number" id="c1">
+<input type="number" id="c2">
+
+<select id="op">
+<option value="+">Soma (+)</option>
+<option value="-">Subtração (-)</option>
+<option value="*">Multiplicação (*)</option>
+<option value="/">Divisão (/)</option>
+</select>
+
+<button onclick="calculadora()">Calcular</button>
+
+<p id="r7"></p>
+
+</div>
+
+<!-- 8 -->
+<div class="card">
+<h2>8 - Celsius para Fahrenheit</h2>
+
+<input type="number" id="cel">
+
+<button onclick="temperatura()">Converter</button>
+
+<p id="r8"></p>
+
+</div>
+
+<!-- 9 -->
+<div class="card">
+<h2>9 - Média de Notas</h2>
+
+<input type="number" id="n1" placeholder="Nota 1">
+<input type="number" id="n2" placeholder="Nota 2">
+<input type="number" id="n3" placeholder="Nota 3">
+
+<button onclick="media()">Calcular</button>
+
+<p id="r9"></p>
+
+</div>
+
+<!-- 10 -->
+<div class="card">
+<h2>10 - Fatorial</h2>
+
+<input type="number" id="fat">
+
+<button onclick="fatorial()">Calcular</button>
+
+<p id="r10"></p>
+
+</div>
+
+</div>
+
+<script>
+
+//==========================
+// 1
+//==========================
+function olaMundo(){
+
+    console.log("Olá, Mundo!");
+    document.getElementById("r1").innerHTML="Olá, Mundo!";
+
+}
+
+//==========================
+// 2
+//==========================
+function soma(){
+
+    let n1=Number(document.getElementById("s1").value);
+    let n2=Number(document.getElementById("s2").value);
+
+    document.getElementById("r2").innerHTML="Resultado: "+(n1+n2);
+
+}
+
+//==========================
+// 3
+//==========================
+function parImpar(){
+
+    let n=Number(document.getElementById("par").value);
+
+    if(n%2==0){
+        document.getElementById("r3").innerHTML="O número é Par.";
+    }else{
+        document.getElementById("r3").innerHTML="O número é Ímpar.";
+    }
+
+}
+
+//==========================
+// 4
+//==========================
+function maiorNumero(){
+
+    let n1=Number(document.getElementById("m1").value);
+    let n2=Number(document.getElementById("m2").value);
+
+    if(n1>n2){
+        document.getElementById("r4").innerHTML="Maior número: "+n1;
+    }else if(n2>n1){
+        document.getElementById("r4").innerHTML="Maior número: "+n2;
+    }else{
+        document.getElementById("r4").innerHTML="Os números são iguais.";
+    }
+
+}
+
+//==========================
+// 5
+//==========================
+function tabuada(){
+
+    let n=Number(document.getElementById("tab").value);
+
+    let texto="";
+
+    for(let i=1;i<=10;i++){
+
+        texto+=`${n} x ${i} = ${n*i}<br>`;
+
+    }
+
+    document.getElementById("r5").innerHTML=texto;
+
+}
+
+//==========================
+// 6
+//==========================
+function contagem(){
+
+    let texto="";
+
+    for(let i=1;i<=100;i++){
+
+        texto+=i+" ";
+
+    }
+
+    document.getElementById("r6").innerHTML=texto;
+
+}
+
+//==========================
+// 7
+//==========================
+function calculadora(){
+
+    let n1=Number(document.getElementById("c1").value);
+    let n2=Number(document.getElementById("c2").value);
+
+    let op=document.getElementById("op").value;
+
+    let resultado;
+
+    switch(op){
+
+        case "+":
+            resultado=n1+n2;
+            break;
+
+        case "-":
+            resultado=n1-n2;
+            break;
+
+        case "*":
+            resultado=n1*n2;
+            break;
+
+        case "/":
+            resultado=n2!==0 ? n1/n2 : "Não é possível dividir por zero.";
+            break;
+
+    }
+
+    document.getElementById("r7").innerHTML="Resultado: "+resultado;
+
+}
+
+//==========================
+// 8
+//==========================
+function temperatura(){
+
+    let c=Number(document.getElementById("cel").value);
+
+    let f=(c*9/5)+32;
+
+    document.getElementById("r8").innerHTML=f.toFixed(2)+" °F";
+
+}
+
+//==========================
+// 9
+//==========================
+function media(){
+
+    let n1=Number(document.getElementById("n1").value);
+    let n2=Number(document.getElementById("n2").value);
+    let n3=Number(document.getElementById("n3").value);
+
+    let media=(n1+n2+n3)/3;
+
+    if(media>=7){
+
+        document.getElementById("r9").innerHTML=
+        "Média: "+media.toFixed(2)+" - Aprovado";
+
+    }else{
+
+        document.getElementById("r9").innerHTML=
+        "Média: "+media.toFixed(2)+" - Reprovado";
+
+    }
+
+}
+
+//==========================
+// 10
+//==========================
+function fatorial(){
+
+    let n=Number(document.getElementById("fat").value);
+
+    let fat=1;
+
+    for(let i=n;i>=1;i--){
+
+        fat*=i;
+
+    }
+
+    document.getElementById("r10").innerHTML="Fatorial: "+fat;
+
+}
+
+</script>
+
+</body>
+</html>
